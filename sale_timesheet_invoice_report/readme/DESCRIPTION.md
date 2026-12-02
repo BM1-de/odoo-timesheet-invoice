@@ -4,6 +4,8 @@ development"):
 
 - grouped by task, with the date, the description and the time spent, a
   subtotal per task and the total;
+- within each task the oldest time entry first, or the newest first, as
+  set for the company;
 - without a column for the employee;
 - time entries without a task under "Other services".
 

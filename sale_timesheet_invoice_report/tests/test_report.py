@@ -107,7 +107,7 @@ class TestTimesheetInvoiceReport(TimesheetInvoiceCommon):
     def test_line_overrides_invoice(self):
         self.invoice_line(self.line_project).timesheet_on_invoice = "no"
         shown = self.invoice._get_report_timesheets()
-        self.assertEqual(shown.mapped("name"), ["Layout", "Concept"])
+        self.assertEqual(shown.mapped("name"), ["Concept", "Layout"])
         self.invoice.timesheet_on_invoice = "no"
         self.invoice_line(self.line_project).timesheet_on_invoice = "yes"
         self.assertEqual(
@@ -122,6 +122,31 @@ class TestTimesheetInvoiceReport(TimesheetInvoiceCommon):
         invoice = self.order._create_invoices()
         self.assertEqual(invoice._get_report_timesheets(), self.timesheets)
         self.assertIn("Other services", self.html(invoice))
+
+    def test_order_of_the_time_entries(self):
+        # invoiced time entries cannot be changed: invoice again on other dates
+        self.invoice.unlink()
+        for timesheet, date in zip(
+            self.timesheets, ("2026-11-20", "2026-11-03", "2026-11-10"), strict=True
+        ):
+            timesheet.date = date
+        invoice = self.order._create_invoices()
+        self.assertEqual(
+            invoice._get_report_timesheets().mapped("name"),
+            ["Layout", "Programming", "Concept"],
+        )
+        html = self.html(invoice)
+        self.assertLess(html.index("Layout"), html.index("Concept"))
+        self.env["res.config.settings"].create(
+            {"timesheet_invoice_order": "desc"}
+        ).execute()
+        self.assertEqual(invoice.company_id.timesheet_invoice_order, "desc")
+        self.assertEqual(
+            invoice._get_report_timesheets().mapped("name"),
+            ["Concept", "Programming", "Layout"],
+        )
+        html = self.html(invoice)
+        self.assertLess(html.index("Concept"), html.index("Layout"))
 
     def test_not_on_vendor_bills(self):
         bill = self.env["account.move"].create(
