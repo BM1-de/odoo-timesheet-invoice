@@ -28,6 +28,8 @@ hours of development"):
 
 - grouped by task, with the date, the description and the time spent, a
   subtotal per task and the total;
+- within each task the oldest time entry first, or the newest first, as
+  set for the company;
 - without a column for the employee;
 - time entries without a task under "Other services".
 
@@ -48,6 +50,9 @@ them.
 Configuration
 =============
 
+- **Settings**, *Customer Invoices*, *Timesheets on Invoices*: the order
+  of the time entries within each task, Oldest First or Newest First,
+  default Oldest First. It applies to all invoices of the company.
 - **Customer**, tab *Sales & Purchase*, *Invoicing of Time*: *Timesheets
   on Invoices* Yes or No, default Yes. The contacts of a company follow
   the company.
@@ -75,6 +80,14 @@ Known issues / Roadmap
 
 Changelog
 =========
+
+19.0.1.1.0
+----------
+
+- The order of the time entries within each task is a setting of the
+  company (*Settings*, *Customer Invoices*, *Timesheets on Invoices*):
+  oldest first, the new default, or newest first, the order printed
+  until now.
 
 19.0.1.0.0
 ----------

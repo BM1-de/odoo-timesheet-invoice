@@ -21,7 +21,7 @@ class AccountMove(models.Model):
     )
 
     def _get_report_timesheets(self):
-        """Time entries to print on this invoice, in the order of Odoo."""
+        """Time entries to print on this invoice, in the order set on the company."""
         self.ensure_one()
         timesheets = self.env["account.analytic.line"]
         if self.move_type not in ("out_invoice", "out_refund"):
@@ -38,4 +38,7 @@ class AccountMove(models.Model):
             value = line.timesheet_on_invoice
             if (value if value in ("yes", "no") else default) == "yes":
                 timesheets |= timesheet
-        return timesheets
+        return timesheets.sorted(
+            lambda timesheet: (timesheet.date, timesheet.id),
+            reverse=move.company_id.timesheet_invoice_order == "desc",
+        )

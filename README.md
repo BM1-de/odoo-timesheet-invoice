@@ -23,6 +23,8 @@ gedruckt werden, lässt sich je Kunde, je Rechnung und je Rechnungsposition eins
 
 - Eine eigene Seite hinter Positionen und Summen, gegliedert nach Aufgabe: Datum,
   Beschreibung und aufgewendete Zeit, eine Zwischensumme je Aufgabe und die Gesamtsumme.
+- Innerhalb jeder Aufgabe stehen die Zeiteinträge nach Datum, die ältesten zuerst; in den
+  Einstellungen lässt sich das je Unternehmen auf „Neueste zuerst“ umstellen.
 - Keine Spalte für den Mitarbeiter.
 - Zeiteinträge ohne Aufgabe stehen unter „Sonstige Leistungen“.
 - Drei Ebenen, jede übersteuert die darüber: der Kunde (Ja/Nein), die Rechnung (wie beim
@@ -35,9 +37,11 @@ gedruckt werden, lässt sich je Kunde, je Rechnung und je Rechnungsposition eins
    Zeiterfassung (`sale_timesheet`).
 2. Am Kunden, Reiter *Verkauf & Einkauf*, Gruppe *Abrechnung von Zeiten*: „Stundennachweis
    auf Rechnungen“ – Vorgabe ist Ja.
-3. Abweichungen an der Rechnung (Reiter *Weitere Informationen*) oder an einer Position
+3. Reihenfolge der Zeiteinträge: *Einstellungen*, Abschnitt *Kundenrechnungen*,
+   „Stundennachweis auf Rechnungen“ – „Älteste zuerst“ (Vorgabe) oder „Neueste zuerst“.
+4. Abweichungen an der Rechnung (Reiter *Weitere Informationen*) oder an einer Position
    (Spalte *Stundennachweis*, über die Spaltenauswahl einblenden).
-4. Die Rechnung wie gewohnt aus dem Auftrag erstellen; Vorschau, Druck und Versand
+5. Die Rechnung wie gewohnt aus dem Auftrag erstellen; Vorschau, Druck und Versand
    enthalten den Stundennachweis.
 
 ![Einstellung an der Rechnung](docs/screenshots/einstellung.png)
@@ -60,7 +64,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
-[sale_timesheet_invoice_report](sale_timesheet_invoice_report/) | 19.0.1.0.0 | <a href='https://github.com/bm1-phillip'><img src='https://github.com/bm1-phillip.png' width='32' height='32' style='border-radius:50%;' alt='bm1-phillip'/></a> | Print the billed time entries on the invoice, grouped by task, switchable per customer, invoice and invoice line
+[sale_timesheet_invoice_report](sale_timesheet_invoice_report/) | 19.0.1.1.0 | <a href='https://github.com/bm1-phillip'><img src='https://github.com/bm1-phillip.png' width='32' height='32' style='border-radius:50%;' alt='bm1-phillip'/></a> | Print the billed time entries on the invoice, grouped by task, switchable per customer, invoice and invoice line
 
 [//]: # (end addons)
 
